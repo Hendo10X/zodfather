@@ -21,8 +21,8 @@ const fadeUp = {
 
 export function Hero() {
   return (
-    <section className="flex min-h-svh items-center px-6 py-24 sm:px-12">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-relaxed">
+    <section className="flex min-h-svh items-center justify-center px-6 py-24 sm:px-12">
+      <div className="flex w-full max-w-md flex-col items-center gap-4 text-center text-sm leading-relaxed">
         <motion.div initial="hidden" animate="show" custom={0} variants={fadeUp}>
           <Logo asLink={false} className="text-base" />
         </motion.div>
@@ -39,7 +39,7 @@ export function Hero() {
         </motion.p>
 
         <motion.div
-          className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs text-muted-foreground"
+          className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-2 text-xs text-muted-foreground"
           initial="hidden"
           animate="show"
           custom={2}

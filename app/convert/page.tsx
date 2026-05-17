@@ -7,22 +7,10 @@ import { ConvertHeader } from "@/components/convert/convert-header"
 import { JsonInputPane } from "@/components/convert/json-input-pane"
 import { SchemaTreePane } from "@/components/convert/schema-tree-pane"
 import { ZodOutputPane } from "@/components/convert/zod-output-pane"
-import { DesktopGate } from "@/components/shared/desktop-gate"
 import { STARTER_JSON, useSchemaState } from "@/hooks/use-schema-state"
-import { DESKTOP_QUERY, useMediaQuery } from "@/hooks/use-media-query"
 import { findExample } from "@/lib/examples"
 
 export default function ConvertPage() {
-  const isDesktop = useMediaQuery(DESKTOP_QUERY)
-
-  if (isDesktop === undefined) {
-    return <div className="h-svh bg-background" aria-hidden />
-  }
-
-  if (!isDesktop) {
-    return <DesktopGate />
-  }
-
   return (
     <Suspense fallback={<div className="h-svh bg-background" />}>
       <ConvertInner />
@@ -89,6 +77,7 @@ function ConvertInner() {
         <div className="min-h-0 border-r border-border/60">
           <SchemaTreePane
             parse={s.parse}
+            schemaName={s.name}
             editable={isBuild}
             handlers={{
               onToggleOptional: s.onToggleOptional,

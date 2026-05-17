@@ -2,7 +2,6 @@
 
 import Link from "next/link"
 import { useEffect, useState } from "react"
-import { useTheme } from "next-themes"
 import { motion } from "motion/react"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons"
@@ -14,7 +13,6 @@ import type { Example } from "@/lib/examples"
 type Props = { example: Example; index: number }
 
 export function ExampleCard({ example, index }: Props) {
-  const { resolvedTheme } = useTheme()
   const [html, setHtml] = useState<string>("")
 
   useEffect(() => {
@@ -25,8 +23,9 @@ export function ExampleCard({ example, index }: Props) {
       const code = generateZodCode(root, example.name)
       getHighlighter().then((hl) => {
         if (cancelled) return
-        const theme = resolvedTheme === "dark" ? "github-dark" : "github-light"
-        setHtml(hl.codeToHtml(code, { lang: "typescript", theme }))
+        setHtml(
+          hl.codeToHtml(code, { lang: "typescript", theme: "github-light" })
+        )
       })
     } catch {
       // Example JSON is curated and valid — silently ignore.
@@ -34,7 +33,7 @@ export function ExampleCard({ example, index }: Props) {
     return () => {
       cancelled = true
     }
-  }, [example, resolvedTheme])
+  }, [example])
 
   return (
     <motion.article

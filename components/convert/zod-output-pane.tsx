@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { useTheme } from "next-themes"
 import { AnimatePresence, motion } from "motion/react"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Copy01Icon, Tick02Icon } from "@hugeicons/core-free-icons"
@@ -83,7 +82,6 @@ export function ZodOutputPane({ code }: { code: string }) {
 
 function useShikiHtml(code: string) {
   const [html, setHtml] = useState<string>("")
-  const { resolvedTheme } = useTheme()
 
   useEffect(() => {
     if (!code) {
@@ -93,14 +91,16 @@ function useShikiHtml(code: string) {
     let cancelled = false
     getHighlighter().then((hl) => {
       if (cancelled) return
-      const theme = resolvedTheme === "dark" ? "github-dark" : "github-light"
-      const out = hl.codeToHtml(code, { lang: "typescript", theme })
+      const out = hl.codeToHtml(code, {
+        lang: "typescript",
+        theme: "github-light",
+      })
       setHtml(out)
     })
     return () => {
       cancelled = true
     }
-  }, [code, resolvedTheme])
+  }, [code])
 
   return html
 }
